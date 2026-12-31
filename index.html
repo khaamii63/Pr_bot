@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Tableau de bord BIKA BOSS BOT">
+  <title>BIKA BOSS BOT — Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="BIKA BOSS BOT accueil">
+        <span class="brand-mark">B</span><span>BIKA <b>BOSS BOT</b></span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <button class="nav-link active" data-view="overview">▦ <span>Vue générale</span></button>
+        <button class="nav-link" data-view="orders">▤ <span>Commandes</span></button>
+        <button class="nav-link" data-view="accounts">◎ <span>Comptes</span></button>
+        <button class="nav-link" data-view="settings">⚙ <span>Configuration API</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span><span id="connection-label">Vérification du serveur…</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">ESPACE DE PILOTAGE</p><h1 id="page-title">Vue générale</h1></div>
+        <button class="button button-quiet" id="refresh-btn">↻ Actualiser</button>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-card">
+          <div><p class="eyebrow">BIENVENUE</p><h2>Gérez votre activité depuis un seul endroit.</h2>
+          <p class="muted">Le tableau de bord est prêt. Connectez le backend pour activer les opérations PR Social.</p></div>
+          <div class="welcome-symbol">B</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-label">Commandes visibles</span><strong id="stat-orders">—</strong><small>À charger depuis l’API</small></article>
+          <article class="stat-card"><span class="stat-label">Comptes enregistrés</span><strong id="stat-accounts">—</strong><small>À charger depuis l’API</small></article>
+          <article class="stat-card"><span class="stat-label">État du backend</span><strong id="stat-backend">Test…</strong><small id="stat-backend-note">Connexion en cours</small></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">ACTIVITÉ</p><h3>Journal du système</h3></div></div>
+          <div id="activity-log" class="empty-state">Le journal apparaîtra ici lorsque le backend sera configuré.</div>
+        </article>
+      </section>
+
+      <section class="view" id="view-orders">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">PR SOCIAL</p><h2>Commandes</h2></div><button class="button" id="load-orders-btn">Charger les commandes</button></div>
+          <p class="muted">Cette section sera reliée à l’endpoint getOrders après validation du format exact demandé par la documentation PR Social.</p>
+          <div id="orders-result" class="result-box">Aucune donnée chargée.</div>
+        </article>
+      </section>
+
+      <section class="view" id="view-accounts">
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">GESTION</p><h2>Comptes</h2></div></div>
+          <p class="muted">Gestion des comptes PR Social. Les formulaires d’ajout et les limites seront activés après vérification du schéma API.</p>
+          <div class="notice">Ne partagez jamais votre clé API. Elle doit rester dans les secrets du backend Cloudflare, jamais dans ce dépôt GitHub.</div>
+        </article>
+      </section>
+
+      <section class="view" id="view-settings">
+        <article class="panel"><p class="eyebrow">CONFIGURATION</p><h2>Connexion API</h2>
+          <label for="backend-url">URL du backend Cloudflare Worker</label>
+          <input id="backend-url" type="url" placeholder="https://votre-worker.workers.dev" autocomplete="url">
+          <p class="muted">Cette adresse n’est pas une clé secrète. La clé PR Social sera ajoutée côté Cloudflare comme secret <code>PR_SOCIAL_API_TOKEN</code>.</p>
+          <button class="button" id="save-backend-btn">Enregistrer l’adresse</button>
+          <p id="settings-message" class="form-message" role="status"></p>
+        </article>
+      </section>
+      <footer>BIKA BOSS BOT <span>•</span> Interface de gestion</footer>
+    </main>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
