@@ -1,0 +1,7 @@
+name = "bika-boss-bot-api"
+main = "index.js"
+compatibility_date = "2026-12-31"
+
+[vars]
+# Remplace cette valeur par l'URL exacte de ton site GitHub Pages.
+ALLOWED_ORIGIN = "https://khaamii63.github.io"
